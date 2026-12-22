@@ -1375,7 +1375,7 @@ $ "GCD"(206,40) &= "GCD"(40,6) \
                 &= "GCD"(4,2) \
                 &= "GCD"(2,0) = 2 $
 
-reduce GCD(206, 40) a GCD(2, 0), que es 2. Es posible mostrar que al comenzar con cualesquiera dos enteros positivos y llevando a cabo las reducciones repetidas, eventualmente se llega al par donde el segundo número es 0. Entonces el GCD es el otro número en ese par.  Este método para calcular el GCD es conocido como el *Algoritmo de Euclides*.#footnote[Es llamado así porque aparece en _Los Elementos_ de Euclides (Libro 7, ca. 300 B.C). De acuerdo a Knuth (1973), puede ser considerado como el algoritmo conocido más antiguo y no trivial. El antiguo método egipcio para multiplicar (Ejercicio 1.18) seguramente es más viejo, pero, como explica Knuth, el algoritmo de Euclides es el más antiguo conocido por ser presentado como un algoritmo general, más allá de un conjunto de ejemplos ilustrativos.]
+reduce GCD(206, 40) a GCD(2, 0), que es 2. Es posible mostrar que al comenzar con cualesquiera dos enteros positivos y llevando a cabo las reducciones repetidas, eventualmente se llega al par donde el segundo número es 0. Entonces el GCD es el otro número en ese par.  Este método para calcular el GCD es conocido como el *Algoritmo de Euclides*.#footnote[Es llamado así porque aparece en _Los Elementos_ de Euclides (Libro 7, ca. 300 B.C). De acuerdo a Knuth (1973), es considerado como uno de los algoritmos conocidos más antiguos y no triviales. El antiguo método egipcio para multiplicar (Ejercicio 1.18) seguramente es más viejo, pero, como explica Knuth, el algoritmo de Euclides es el más antiguo conocido por ser presentado como un algoritmo general, es decir, por ser uno de los primeros en incluir rigor matemático en términos de generalizar ejemplos, esto va más allá de un conjunto de ejemplos ilustrativos.]
 
 Es fácil expresar el Algoritmo de Euclides como un procedimiento:
 
@@ -1391,7 +1391,7 @@ Este genera un proceso iterativo donde el número de pasos crece con respecto al
 Que el número de pasos requeridos por el Algoritmo de Euclides tenga un crecimiento logaritmico, guarda una relación interesante con los números de Fibonacci:
 
 #quote(block: true, attribution: [Gabriel Lamé (1845)])[
-  *Lamé's Theorem:* Si para calcular el GCD de un par de enteros el Algoritmo de Euclides requiere de $k$ pasos, entonces el número más pequeño de esa pareja de enteros debe ser mayor o igual que el $k"-ésimo"$ número de Fibonacci.#footnote[Este teorema fue probado en 1845 por Gabriel Lamé, un matemático e ingeniero francés conocido por sus contribuciones a la física matemática. Para probar este teorema, considere las parejas $(a_k, b_k)$, donde $a_k >= b_k$, para la cuales el Algoritmo de Euclides termina en $k$ pasos. La demostración se base en la siguiente proposición: si $(a_(m+1), b_(m+1)) arrow (a_m, b_m) arrow (a_(m-1), b_(m-1))$ son tres parejas sucesivas en el proceso de reducción, entonces $b_(m+1) >= b_m + b_(m-1)$. Para verificar esta proposición, considere que un paso de reducción se define aplicando la transformación $a_(m-1)=b_m$, $b_(m-1) =$ _residuo de dividir $a_m$ entre $b_m$_. Esta última asignación significa que $a_m = q b_m + b_(m-1)$ para algún entero $q >= 1$, luego, $a_m = q b_m + b_(m-1) >= b_m + b_(m-1)$. Además, como en el proceso de reducción $a_m = b_(m+1)$, concluimos que $b_(m+1) >= b_m + b_(m-1)$. Ahora podemos probar el teorema usando inducción sobre $k$, el número de pasos que el algoritmo requiere para terminar. El resultado es cierto para $k = 1$, pues solo se requiere que $b$ sea mayor que $F i b(1) = 1$. Ahora, supongamos que el resultado es cierto para todos los enteros menores o iguales que $k$ y demostremos el resultado para $k+1$. Sean $(a_(k+1), b_(k+1)) arrow (a_k, b_k) arrow (a_(k-1), b_(k-1))$ parejas sucesivas en el proceso de reducción. Por hipótesis de inducción, tenemos que $ b_(k-1) >= F i b(k-1)$ y $ b_k >= F i b(k)$. Entonces, aplicando la proposición demostrada anteriormente, junto con la definición de los números de Fibonacci, tenemos que $b_(k+1) >= b_k + b_(k-1) >= F i b(k) + F i b(k-1) = F i b(k+1)$, lo cual completa la demostración del Teorema de Lamé.]
+  *El teorema de Lamé:* Si para calcular el GCD de un par de enteros el Algoritmo de Euclides requiere de $k$ pasos, entonces el número más pequeño de esa pareja de enteros debe ser mayor o igual que el $k"-ésimo"$ número de Fibonacci.#footnote[Este teorema fue probado en 1845 por Gabriel Lamé, un matemático e ingeniero francés conocido por sus contribuciones a la física matemática. Para probar este teorema, considere las parejas $(a_k, b_k)$, donde $a_k >= b_k$, para la cuales el Algoritmo de Euclides termina en $k$ pasos. La demostración se base en la siguiente proposición: si $(a_(m+1), b_(m+1)) arrow (a_m, b_m) arrow (a_(m-1), b_(m-1))$ son tres parejas sucesivas en el proceso de reducción, entonces $b_(m+1) >= b_m + b_(m-1)$. Para verificar esta proposición, considere que un paso de reducción se define aplicando la transformación $a_(m-1)=b_m$, $b_(m-1) =$ _residuo de dividir $a_m$ entre $b_m$_. Esta última asignación significa que $a_m = q b_m + b_(m-1)$ para algún entero $q >= 1$, luego, $a_m = q b_m + b_(m-1) >= b_m + b_(m-1)$. Además, como en el proceso de reducción $a_m = b_(m+1)$, concluimos que $b_(m+1) >= b_m + b_(m-1)$. Ahora podemos probar el teorema usando inducción sobre $k$, el número de pasos que el algoritmo requiere para terminar. El resultado es cierto para $k = 1$, pues solo se requiere que $b$ sea mayor que $F i b(1) = 1$. Ahora, supongamos que el resultado es cierto para todos los enteros menores o iguales que $k$ y demostremos el resultado para $k+1$. Sean $(a_(k+1), b_(k+1)) arrow (a_k, b_k) arrow (a_(k-1), b_(k-1))$ parejas sucesivas en el proceso de reducción. Por hipótesis de inducción, tenemos que $ b_(k-1) >= F i b(k-1)$ y $ b_k >= F i b(k)$. Entonces, aplicando la proposición demostrada anteriormente, junto con la definición de los números de Fibonacci, tenemos que $b_(k+1) >= b_k + b_(k-1) >= F i b(k) + F i b(k-1) = F i b(k+1)$, lo cual completa la demostración del Teorema de Lamé.]
 ]
 
 Podemos usar este teorema para obtener un estimado del orden de crecimiento del Algoritmo de Euclides. Sea $n$ el número más pequeño de las dos entradas del procedimiento, si el proceso toma $k$ pasos, entonces debemos tener que $n >= F i b(k) approx phi^k / sqrt(5)$. De modo que el número de pasos $k$ crece como el logaritmo (en base $phi$) de $n$. Por lo tanto, el orden de crecimiento es $Theta(log n)$.
@@ -1527,7 +1527,7 @@ La existencia de los test, donde se puede probar que la probabilidad de error se
   ¿Ella tiene razón? ¿Este procedimiento podría servir también para nuestro test rápido de primalidad (`fast-prime?`)
 ]
 
-#exercise[Louis Reasoner está teniendo grandes dificultades al hacer el Ejercicio 1.24. Su test `fast-prime?` parece correr mucho más lento que su test `prime?`. Louis llama a su amiga Eva Lu Ator para que le ayude. Cuando examinan el código de Louis, encuentran que él ha reescrito el procedimiento `expmod` para usar una multiplicación explícita, lo hace llamando a `square`:
+#exercise[Luis Razonín está teniendo grandes dificultades al hacer el Ejercicio 1.24. Su test `fast-prime?` parece correr mucho más lento que su test `prime?`. Luis llama a su amiga Eva la Evaluadora para que le ayude. Cuando examinan el código de Luis, encuentran que él ha reescrito el procedimiento `expmod` para usar una multiplicación explícita, lo hace llamando a `square`:
 
   ```scm
   (define (expmod base exp m)
@@ -1544,22 +1544,21 @@ La existencia de los test, donde se puede probar que la probabilidad de error se
             m))))
   ```
 
-  "No veo que diferencia podría hacer esto," dice Louis. "Yo sí." Dice Eva. "Al escribir el procedimiento así, tú has pasado de un crecimiento $Theta(log n)$ a uno $Theta(n)$." Explica esto.
+  "No veo que diferencia podría hacer esto," dice Luis. "Yo sí." Dice Eva. "Al escribir el procedimiento así, tú has pasado de un crecimiento $Theta(log n)$ a uno $Theta(n)$." Explica esto.
 ]
 
 #exercise[Demuestre que los números de Carmichael, enlistados en el pie de página, realmente burlan al test de Fermat. Es decir, escriba un procedimiento que tome un entero $n$ y pruebe si $a^n$ es congruente con $a$ módulo $n$ para cada $a < n$, luego use su este procedimiento para los números de Charmichael.]
 
 #exercise[Una variante del test de Fermat que no puede ser burlada, es llamada el *Miller-Rabin test* (Miller 1976; Rabin 1980). Este parte de una forma alterna del pequeño teorema de Fermat, el cual establece que si $n$ es un número primo y $a$ es cualquier entero positivo menor que $n$, entonces $a$ elevado a la $(n-1)$-ésima potencia es congruente con 1 módulo $n$. Para probar la primalidad de un número $n$ usando el test de Miller-Rabin, elegimos un número aleatorio $a < n$ y elevamos $a$ a la $(n-1)$-ésima potencia módulo $n$ usando el procedimiento `expmod`. Sin embargo, siempre que ejecutamos el paso de elevar al cuadrado en `expmod`, verificamos si hemos descubierto una "raíz cuadrada no trivial de 1 módulo $n$," esto es, un número distinto de $1$ o de $n-1$ cuyo cuadrado es igual a 1 módulo $n$. Se puede demostrar que si existe tal raíz cuadrada no trivial, entonces $n$ no es primo. También se puede demostrar que si $n$ es un número impar que no es primo, entonces, para por lo menos la mitad de los números $a < n$, al calcular de esta manera la potencia $a^(n-1)$ revelaremos una raíz cuadrada no trivial de 1 módulo $n$. (Esta es la razón de por qué el test de Miller-Rabin no puede ser burlado.) Modifique el procedimiento `expmod` para indicar si se descubre una raíz cuadrada no trivial de 1 y use esto para implementar el test de Miller-Rabin con un procedimiento análogo a `fermat-test`. Verifique su procedimiento probando varios primos conocidos y no primos. Pista: Una manera conveniente de hacer que `expmod` indique este es devolver 0 cuando eso ocurre.]
 
-== Formulating Abstractions with Higher-Order Procedures
+== Construyendo Abstracciones con Procedimientos de Orden Superior
 
-We have seen that procedures are, in effect, abstractions that describe compound operations on numbers independent of the particular numbers. For example, when we
+Hemos visto que los procedimientos son, en efecto, abstracciones que describen operaciones compuestas sobre números, sin depender de números concretos. Por ejemplo, con
 
 ```scm
 (define (cube x) (* x x x))
 ```
-
-we are not talking about the cube of a particular number, but rather about a method for obtaining the cube of any number. Of course we could get along without ever defining this procedure, by always writing expressions such as
+no estamos hablando del cubo de un número en particular, pero sí sobre un método para obtener el cubo de cualquier número. Obviamente podríamos obtener lo mismo sin haber definido nunca este procedimiento, escribiendo en su lugar expresiones como
 
 ```scm
 (* 3 3 3)
@@ -1567,13 +1566,13 @@ we are not talking about the cube of a particular number, but rather about a met
 (* y y y)
 ```
 
-and never mentioning `cube` explicitly. This would place us at a serious disadvantage, forcing us to work always at the level of the particular operations that happen to be primitives in the language (multiplication, in this case) rather than in terms of higher-level operations. Our programs would be able to compute cubes, but our language would lack the ability to express the concept of cubing. One of the things we should demand from a powerful programming language is the ability to build abstractions by assigning names to common patterns and then to work in terms of the abstractions directly. Procedures provide this ability. This is why all but the most primitive programming languages include mechanisms for defining procedures.
+y nunca mencionando a `cube` explícitamente. Esto nos pondría en una seria desventaja, pues nos obligaría a trabajar siempre al nivel de las operaciones primitivas del lenguaje (la multiplicación, en este caso) en lugar de hacerlo en términos de operaciones de más alto nivel. Nuestros programas serían capaces de calcular cubos, pero nuestro lenguaje carecería de la capacidad de expresar el concepto de elevar al cubo. Una de las cosas que deberíamos exigir de un lenguaje de programación poderoso es la capacidad de construir abstracciones asignando nombres a patrones comunes para luego trabajar directamente en términos de dichas abstracciones. Los procedimientos proveen esta capacidad. Esta es la razón para que muchos lenguajes primitivos de programación incluyan mecanismos para definir procedimientos.
 
-Yet even in numerical processing we will be severely limited in our ability to create abstractions if we are restricted to procedures whose parameters must be numbers. Often the same programming pattern will be used with a number of different procedures. To express such patterns as concepts, we will need to construct procedures that can accept procedures as arguments or return procedures as values. Procedures that manipulate procedures are called *higher-order procedures*. This section shows how higher-order procedures can serve as powerful abstraction mechanisms, vastly increasing the expressive power of our language.
+Incluso en procesamiento numérico, estaremos bastante limitados con respecto a nuestra habilidad para crear abstracciones si nos restringimos a aquellos procedimientos cuyos parámetros deben ser números. Con frecuencia, un mismo patrón de programación se utiliza en varios procedimientos distintos. Para expresar tales patrones como conceptos, necesitaremos construir procedimientos que sean capaces de aceptar procedimientos como argumentos o devolver procedimientos cómo valores. Los procedimientos que procesan procedimientos son llamados *procedimientos de orden superior*. Esta sección muestra cómo estos procedimientos pueden servir como un poderoso mecanismo de abstracción, incrementando así el poder expresivo de nuestro lenguaje.
 
-=== Procedures as Arguments
+=== Procedimientos como Argumentos
 
-Consider the following three procedures. The first computes the sum of the integers from `a` through `b`:
+Considere los siguientes tres procedimientos. El primero calcula la suma de los enteros que hay desde `a` hasta `b`:
 
 ```scm
 (define (sum-integers a b)
@@ -1582,7 +1581,7 @@ Consider the following three procedures. The first computes the sum of the integ
       (+ a (sum-integers (+ a 1) b))))
 ```
 
-The second computes the sum of the cubes of the integers in the given range:
+El segundo calcula la suma de los cubos de los enteros que están dentro del rango dado:
 
 ```scm
 (define (sum-cubes a b)
@@ -1592,11 +1591,11 @@ The second computes the sum of the cubes of the integers in the given range:
          (sum-cubes (+ a 1) b))))
 ```
 
-The third computes the sum of a sequence of terms in the series
+El tercero calcula la suma de una secuencia de términos dentro de la serie 
 
 $ 1/(1 dot 3) + 1/(5 dot 7) + 1/(9 dot 11) + dots $
 
-which converges to $pi / 8$ (very slowly):#footnote[This series, usually written in the equivalent form $pi/4 = 1 - 1/3 + 1/5 - 1/7 + dots$, is due to Leibniz. We'll see how to use this as the basis for some fancy numerical tricks in Section 3.5.3.]
+la cual converge a $pi / 8$ (muy lentamente):#footnote[Esta serie, expresada usualmente en su forma equivalente $pi/4 = 1 - 1/3 + 1/5 - 1/7 + dots$, se debe a Leibniz. Veremos cómo usarla como base para algunos ingeniosos trucos numéricos en la Sección 3.5.3.]
 
 ```scm
 (define (pi-sum a b)
@@ -1606,7 +1605,7 @@ which converges to $pi / 8$ (very slowly):#footnote[This series, usually written
          (pi-sum (+ a 4) b))))
 ```
 
-These three procedures clearly share a common underlying pattern. They are for the most part identical, differing only in the name of the procedure, the function of `a` used to compute the term to be added, and the function that provides the next value of `a`. We could generate each of the procedures by filling in slots in the same template:
+Claramente estos tres procedimientos comparten un patrón subyacente. En gran parte son idénticos, solo se diferencian en el nombre del procedimiento, la función de `a` usada para calcular el término que se va a sumar y la función que da el siguiente valor de `a`. Podríamos generar cada uno de los procedimientos completando los huecos en la misma plantilla:
 
 ```scm
 (define (<name> a b)
@@ -1616,13 +1615,13 @@ These three procedures clearly share a common underlying pattern. They are for t
          (<name> (<next> a) b))))
 ```
 
-The presence of such a common pattern is strong evidence that there is a useful abstraction waiting to be brought to the surface. Indeed, mathematicians long ago identified the abstraction of *summation of a series* and invented "sigma notation," for example
+La presencia de dichos patrones comunes es una buena pista de que hay una abstracción útil esperando a ser llevada a la superficie. De hecho, hace mucho los matemáticos identificaron la abstracción de la *sumatoria de una serie* e inventaron la "notación sigma", por ejemplo al escribir
 
 $ sum_(n = a)^b f(n) = f(a) + dots + f(b) $
 
-to express this concept. The power of sigma notation is that it allows mathematicians to deal with the concept of summation itself rather than only with particular sums---for example, to formulate general results about sums that are independent of the particular series being summed.
+para expresar este concepto. El poder de la notación sigma radica en que permite a los matemáticos trabajar con el concepto mismo de suma y no solo con sumas particulares; por ejemplo, para formular resultados generales sobre sumas que son independientes de los términos particulares que se estén sumando. 
 
-Similarly, as program designers, we would like our language to be powerful enough so that we can write a procedure that expresses the concept of summation itself rather than only procedures that compute particular sums. We can do so readily in our procedural language by taking the common template shown above and transforming the "slots" into formal parameters:
+De manera similar, como diseñadores de programas, nos gustaría que nuestro lenguaje fuera lo bastante potente como para escribir un procedimiento que exprese el concepto mismo de suma y no solo procedimientos que calculen sumas particulares. Podemos lograrlo fácilmente en nuestro lenguaje procedimental tomando la plantilla de arriba y transformando las "ranuras" en parámetros formales:
 
 ```scm
 (define (sum term a next b)
@@ -1632,7 +1631,7 @@ Similarly, as program designers, we would like our language to be powerful enoug
          (sum term (next a) next b))))
 ```
 
-Notice that `sum` takes as its arguments the lower and upper bounds `a` and `b` together with the procedures `term` and `next`. We can use `sum` just as we would any procedure. For example, we can use it (along with a procedure `inc` that increments its argument by 1) to define `sum-cubes`:
+Observe que `sum` recibe como argumentos los límites inferior y superior, `a` y `b`, junto con los procedimientos `term` y `next`. Podemos usar `sum` como lo haríamos con cualquier otro procedimiento. Por ejemplo, podemos usarlo (junto con un procedimiento `inc` que incrementa su argumento en 1) para definir `sum-cubes`:
 
 ```scm
 (define (inc n) (+ n 1))
@@ -1641,14 +1640,14 @@ Notice that `sum` takes as its arguments the lower and upper bounds `a` and `b` 
   (sum cube a inc b))
 ```
 
-Using this, we can compute the sum of the cubes of the integers from 1 to 10:
+Aplicando esto, podemos calcular la suma de los cubos de los enteros desde 1 hasta 10:
 
 ```scm
 (sum-cubes 1 10)
 3025
 ```
 
-With the aid of an identity procedure to compute the term, we can define `sum-integers` in terms of `sum`:
+Con la ayuda de un procedimiento identidad para calcular el término, podemos definir `sum-integers` en función de `sum`:
 
 ```scm
 (define (identity x) x)
@@ -1657,14 +1656,14 @@ With the aid of an identity procedure to compute the term, we can define `sum-in
   (sum identity a inc b))
 ```
 
-Then we can add up the integers from 1 to 10:
+Luego podemos sumar los enteros desde 1 hasta 10:
 
 ```scm
 (sum-integers 1 10)
 55
 ```
 
-We can also define `pi-sum` in the same way:#footnote[Notice that we have used block structure (Section 1.1.8) to embed the definitions of `pi-next` and `pi-term` within `pi-sum`, since these procedures are unlikely to be useful for any other purpose. We will see how to get rid of them altogether in Section 1.3.2.]
+También podemos definir `pi-sum` de la misma manera:#footnote[Observe que usamos una estructura modular (Sección 1.1.8) para incorporar las definiciones de `pi-next` y `pi-term` dentro de `pi-sum`, pues es poco probable que estos procedimientos sean útiles para cualquier otro propósito. Veremos cómo deshacernos de ellos por completo en la Sección 1.3.2.]
 
 ```scm
 (define (pi-sum a b)
@@ -1675,19 +1674,19 @@ We can also define `pi-sum` in the same way:#footnote[Notice that we have used b
   (sum pi-term a pi-next b))
 ```
 
-Using these procedures, we can compute an approximation to $pi$:
+Usando estos procedimientos podemos calcular una aproximación de $pi$:
 
 ```scm
 (* 8 (pi-sum 1 1000))
 3.139592655589783
 ```
 
-Once we have `sum`, we can use it as a building block in formulating further concepts. For instance, the definite integral of a function $f$ between the limits $a$ and $b$ can be approximated numerically using the formula
+Una vez que tenemos `sum`, podemos usarlo como un bloque de construcción para formular otros conceptos. Por ejemplo, la integral definida de una función $f$ entre los límites $a$ y $b$ se puede aproximar numéricamente usando la fórmula
 
 $ integral_a^b f &= [f(a + (d x)/2) + f(a + d x + (d x)/2) \
                 &+ f(a + 2 d x + (d x)/2) + dots] d x $
 
-for small values of $d x$. We can express this directly as a procedure:
+para valores pequeños de $d x$. Podemos expresar esto directamente como un procedimiento:
 
 ```scm
 (define (integral f a b dx)
@@ -1702,17 +1701,16 @@ for small values of $d x$. We can express this directly as a procedure:
 .249999875000001
 ```
 
-(The exact value of the integral of `cube` between 0 and 1 is 1/4.)
+(El valor exacto de la integral de `cube` entre 0 y 1 es 1/4)
 
-#exercise[Simpson's Rule is a more accurate method of numerical integration than the method illustrated above. Using Simpson's Rule, the integral of a function $f$ between $a$ and $b$ is approximated as
+#exercise[La regla de Simpson es un método más preciso de integración numérica que el ilustrado anteriormente. Usando la regla de Simpson, la integral de una función $f$ entre $a$ y $b$ se aproxima como
 
   $ h/3 (y_0 + 4 y_1 + 2 y_2 + 4 y_3 + 2 y_4 + dots + 2 y_(n-2) + 4 y_(n-1) + y_n) $
 
-  where $h = (b - a)/n$, for some even integer $n$, and $y_k = f(a + k h)$. (Increasing $n$ increases the accuracy of the approximation.) Define a procedure that takes as arguments $f$, $a$, $b$, and $n$ and returns the value of the integral, computed using Simpson's Rule. Use your procedure to integrate `cube` between 0 and 1 (with $n = 100$ and $n = 1000$), and compare the results to those of the `integral` procedure shown above.
+  donde $h = (b - a)/n$, para algún entero par $n$, y $y_k = f(a + k h)$. (Al aumentar $n$, aumenta la precisión de la aproximación.) Defina un procedimiento que reciba como argumentos $f$, $a$, $b$ y $n$, y devuelva el valor de la integral, calculado con la regla de Simpson. Use su procedimiento para integrar `cube` entre 0 y 1 (con $n = 100$ y $n = 1000$) y compare los resultados con los obtenidos con el procedimiento `integral` mostrado anteriormente.
 ]
 
-#exercise[The `sum` procedure above generates a linear recursion. The procedure can be rewritten so that the sum is performed iteratively. Show how to do this by filling in the missing expressions in the following definition:
-
+#exercise[El procedimiento `sum` anterior genera una recursión lineal. El procedimiento puede reescribirse de tal modo que la suma sea ejecutada iterativamente. Muestre cómo hacer esto completando las expresiones faltantes en la siguiente definición:
   ```scm
   (define (sum term a next b)
     (define (iter a result)
@@ -1724,32 +1722,31 @@ for small values of $d x$. We can express this directly as a procedure:
 ]
 
 #exercise[
-
-  a. The `sum` procedure is only the simplest of a vast number of similar abstractions that can be captured as higher-order procedures.#footnote[The intent of Exercise 1.31 through Exercise 1.33 is to demonstrate the expressive power that is attained by using an appropriate abstraction to consolidate many seemingly disparate operations. However, though accumulation and filtering are elegant ideas, our hands are somewhat tied in using them at this point since we do not yet have data structures to provide suitable means of combination for these abstractions. We will return to these ideas in Section 2.2.3 when we show how to use *sequences* as interfaces for combining filters and accumulators to build even more powerful abstractions. We will see there how these methods really come into their own as a powerful and elegant approach to designing programs.] Write an analogous procedure called `product` that returns the product of the values of a function at points over a given range. Show how to define `factorial` in terms of `product`. Also use `product` to compute approximations to $pi$ using the formula#footnote[This formula was discovered by the seventeenth-century English mathematician John Wallis.]
+  a. El procedimiento `sum` es solo la más simple de una gran cantidad de abstracciones similares que pueden capturarse como procedimientos de orden superior.#footnote[La intención de los Ejercicios 1.31 a 1.33 es demostrar el poder expresivo que se logra al usar una abstracción apropiada para unificar muchas operaciones aparentemente dispares. Sin embargo, aunque la acumulación y la filtración son ideas elegantes, nuestras manos están un poco atadas al usarlas en este punto, ya que aún no tenemos estructuras de datos que provean medios adecuados de combinación para estas abstracciones. Volveremos a estas ideas en la Sección 2.2.3, cuando mostremos cómo usar *secuencias* como interfaces para combinar filtros y acumuladores para construir abstracciones aún más poderosas. Ahí veremos cómo estos métodos realmente alcanzan todo su potencial como un enfoque poderoso y elegante para el diseño de programas.] Escriba un procedimiento análogo llamado `product` que calcule el producto de los valores de una función en los puntos de un rango dado. Muestre cómo definir `factorial` en términos de `product`. Además, use `product` para calcular aproximaciones de $pi$ usando la fórmula#footnote[Esta fórmula fue descubierta por el matemático inglés del siglo XVII, John Wallis.]
 
   $ pi/4 = (2 dot 4 dot 4 dot 6 dot 6 dot 8 dot dots) / (3 dot 3 dot 5 dot 5 dot 7 dot 7 dot dots) $
 
-  b. If your `product` procedure generates a recursive process, write one that generates an iterative process. If it generates an iterative process, write one that generates a recursive process.
+  b. Si su procedimiento `product` genera un proceso recursivo, escriba uno que genere un proceso iterativo. Si genera un proceso iterativo, escriba uno que genere un proceso recursivo.
 ]
 
 #exercise[
 
-  a. Show that `sum` and `product` (Exercise 1.31) are both special cases of a still more general notion called `accumulate` that combines a collection of terms, using some general accumulation function:
+  a. Muestre que `sum` y `product` (Ejercicio 1.31) son casos especiales de una noción aún más general llamada `accumulate`, que combina una colección de términos usando una función de acumulación general:
 
   ```scm
   (accumulate combiner null-value term a next b)
   ```
 
-  `Accumulate` takes as arguments the same term and range specifications as `sum` and `product`, together with a `combiner` procedure (of two arguments) that specifies how the current term is to be combined with the accumulation of the preceding terms and a `null-value` that specifies what base value to use when the terms run out. Write `accumulate` and show how `sum` and `product` can both be defined as simple calls to `accumulate`.
+  `accumulate` toma como argumentos las mismas especificaciones de término y rango que `sum` y `product`, junto con un procedimiento `combiner` (de dos argumentos) que especifica cómo se debe combinar el término actual con la acumulación de los términos precedentes y un `null-value` que especifica qué valor base usar cuando se acaban los términos. Escriba `accumulate` y muestre cómo `sum` y `product` pueden definirse como simples llamados a `accumulate`.
 
-  b. If your `accumulate` procedure generates a recursive process, write one that generates an iterative process. If it generates an iterative process, write one that generates a recursive process.
+  b. Si su procedimiento `accumulate` genera un proceso recursivo, escriba uno que genere un proceso iterativo. Si genera un proceso iterativo, escriba uno que genere un proceso recursivo.
 ]
 
-#exercise[You can obtain an even more general version of `accumulate` (Exercise 1.32) by introducing the notion of a *filter* on the terms to be combined. That is, combine only those terms derived from values in the range that satisfy a specified condition. The resulting `filtered-accumulate` abstraction takes the same arguments as accumulate, together with an additional predicate of one argument that specifies the filter. Write `filtered-accumulate` as a procedure. Show how to express the following using `filtered-accumulate`:
+#exercise[Se puede obtener una versión aún más general de `accumulate` (Ejercicio 1.32) introduciendo la noción de *filtro* sobre los términos que se van a combinar. Es decir, se combinan solo aquellos términos provenientes de valores del rango que satisfacen una condición especificada. La abstracción resultante, `filtered-accumulate`, toma los mismos argumentos que `accumulate`, junto con un predicado adicional de un argumento que especifica el filtro. Escriba `filtered-accumulate` como un procedimiento. Muestre cómo expresar lo siguiente usando `filtered-accumulate`:
 
-  a. the sum of the squares of the prime numbers in the interval $a$ to $b$ (assuming that you have a `prime?` predicate already written)
+  a. la suma de los cuadrados de los números primos en el intervalo de $a$ a $b$ (suponiendo que ya tiene escrito un predicado `prime?`)
 
-  b. the product of all the positive integers less than $n$ that are relatively prime to $n$ (i.e., all positive integers $i < n$ such that $"GCD"(i, n) = 1$).
+  b. el producto de todos los enteros positivos menores que $n$ que son primos relativos con $n$ (es decir, todos los enteros positivos $i < n$ tales que $"GCD"(i, n) = 1$).
 ]
 
 === Constructing Procedures Using `Lambda`
